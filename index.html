@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- SEO Meta Tags -->
+  <title>Magic English Academy | Academia de Inglés Divertido para Niños</title>
+  <meta name="description" content="Aprende inglés jugando en Magic English Academy. Clases interactivas para niños de todas las edades con monitoreo en vivo para padres, carrusel de actividades y mapas interactivos.">
+  <meta name="keywords" content="ingles para niños, academia de ingles, webcam padres, clases interactiva, ingles divertido, educacion infantil">
+  <meta name="author" content="Magic English Academy">
+  
+  <!-- (Leaflet removed — now using Google Maps embed) -->
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Floating Background Elements -->
+  <div class="decorations">
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="balloon balloon-1"></div>
+    <div class="balloon balloon-2"></div>
+  </div>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar" id="main-navbar">
+    <a href="#" class="logo" id="nav-logo" onclick="app.navigateTo('home')">
+      <div class="logo-icon">🎈</div>
+      <h1 class="logo-text" id="brand-title">Magic<span>English</span></h1>
+    </a>
+    
+    <ul class="nav-links" id="navbar-links">
+      <li class="nav-item active" id="nav-home"><a onclick="app.navigateTo('home')">Inicio</a></li>
+      <li class="nav-item" id="nav-map"><a onclick="app.navigateTo('map')">Ubicación</a></li>
+      <li class="nav-item" id="nav-webcam"><a onclick="app.navigateTo('webcam')">Webcam En Vivo</a></li>
+      <li class="nav-item" id="nav-admin"><a onclick="app.navigateTo('admin')">Edición App</a></li>
+      
+      <!-- Dynamic Auth / User Section -->
+      <li class="nav-item" id="nav-auth-btn"><a onclick="app.navigateTo('auth')" class="nav-btn">Portal Padres</a></li>
+      <li class="nav-item" id="nav-user-panel" style="display: none;">
+        <div class="user-menu">
+          <span class="user-avatar" id="user-avatar-emoji">👨‍👩‍👧</span>
+          <span class="user-name" id="user-display-name">Papá/Mamá</span>
+          <button class="logout-btn" onclick="app.logout()" title="Cerrar Sesión">👋</button>
+        </div>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- =======================================
+       PAGE VIEW: HOME (LANDING PAGE)
+       ======================================= -->
+  <main class="page-view active-view" id="view-home">
+    
+    <!-- Hero / Intro -->
+    <header class="hero" id="home-hero">
+      <div class="hero-content">
+        <div class="banner-announcement" id="banner-announcement">
+          <span class="banner-badge" id="banner-badge">¡Importante!</span>
+          <span id="banner-text">¡Inscripciones abiertas para el ciclo escolar de verano! 🍉</span>
+        </div>
+        <h2 class="hero-title" style="text-align: left;" id="academy-welcome-title">¡Aprender Inglés es una <span class="magic">Gran Aventura</span>!</h2>
+        <p class="hero-desc" id="academy-welcome-desc">
+          En Magic English Academy transformamos el aprendizaje en juegos interactivos, canciones pegadizas e historias mágicas. ¡Diseñado especialmente para niños de 3 a 12 años!
+        </p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" onclick="app.navigateTo('auth')">Inscribirse Ahora 🚀</button>
+          <button class="btn btn-secondary" onclick="app.navigateTo('map')">Ver Sucursal 📍</button>
+        </div>
+      </div>
+
+      <!-- Image Carousel Component -->
+      <div class="carousel-container" id="image-carousel">
+        <div class="carousel-arrow carousel-arrow-prev" onclick="app.carousel.prev()">‹</div>
+        <div class="carousel-arrow carousel-arrow-next" onclick="app.carousel.next()">›</div>
+        
+        <!-- Slides will be dynamically injected by JS from State -->
+        <div id="carousel-slides-wrapper"></div>
+        
+        <div class="carousel-dots" id="carousel-dots-container"></div>
+      </div>
+    </header>
+
+    <!-- Why Choose Us Cards -->
+    <section class="features-section">
+      <h2 id="features-title">¿Por qué elegir Magic English?</h2>
+      <div class="features-grid">
+        <div class="feature-card" id="feature-learning">
+          <span class="feature-icon">🎮</span>
+          <h3>Aprende Jugando</h3>
+          <p>Metodología lúdica con juegos de rol, música, teatro y vocabulario activo en inglés.</p>
+        </div>
+        <div class="feature-card" id="feature-safety">
+          <span class="feature-icon">🛡️</span>
+          <h3>Transparencia y Seguridad</h3>
+          <p>Acceso exclusivo a webcams en vivo en las aulas para que observes la felicidad de tu hijo.</p>
+        </div>
+        <div class="feature-card" id="feature-teachers">
+          <span class="feature-icon">🦄</span>
+          <h3>Profesores Mágicos</h3>
+          <p>Educadores nativos altamente calificados con un carisma único para conectar con los niños.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =======================================
+       PAGE VIEW: LOCATION MAP
+       ======================================= -->
+  <section class="page-view" id="view-map">
+    <div class="map-header-section">
+      <h2>Nuestra Ubicación Mágica</h2>
+      <p>Visítanos y conoce nuestras instalaciones interactivas. ¡Te espera una clase de prueba gratuita!</p>
+    </div>
+    
+    <div class="map-container">
+      <!-- Google Maps Embed -->
+      <div class="map-visual" id="interactive-map">
+        <iframe
+          id="google-maps-iframe"
+          width="100%"
+          height="100%"
+          style="border:0; border-radius: inherit;"
+          loading="lazy"
+          allowfullscreen
+          referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3763.4!2d-99.133209!3d19.432608!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTnCsDI1JzU3LjQiTiA5OcKwMDcnNTkuNiJX!5e0!3m2!1ses!2smx!4v1700000000000!5m2!1ses!2smx">
+        </iframe>
+      </div>
+      
+      <!-- Address details sidebar -->
+      <div class="map-sidebar">
+        <div class="map-info-card" id="map-address-card">
+          <div class="map-info-item">
+            <div class="map-info-icon">📍</div>
+            <div class="map-info-details">
+              <h4>Dirección</h4>
+              <p id="map-info-address">Calle de la Diversión 123, Colonia Fantasía, Ciudad del Aprendizaje</p>
+            </div>
+          </div>
+          <div class="map-info-item">
+            <div class="map-info-icon">📞</div>
+            <div class="map-info-details">
+              <h4>Teléfono y Correo</h4>
+              <p id="map-info-contact">+52 55 1234 5678<br>hola@magicenglishacademy.com</p>
+            </div>
+          </div>
+          <div class="map-info-item">
+            <div class="map-info-icon">⏰</div>
+            <div class="map-info-details">
+              <h4>Horarios de Atención</h4>
+              <p id="map-info-hours">Lunes a Viernes: 9:00 AM - 7:00 PM<br>Sábados: 10:00 AM - 2:00 PM</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="parent-notes" style="background: var(--teal-adventure-light); border-color: var(--teal-adventure);">
+          <h4>⭐ Clase de Prueba Gratis</h4>
+          <p>Regístrate en el Portal de Padres hoy y agenda tu primera sesión interactiva 100% gratuita. ¡Los niños salen sonriendo!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================
+       PAGE VIEW: WEBCAM MONITORING
+       ======================================= -->
+  <section class="page-view" id="view-webcam">
+    
+    <!-- IF NOT LOGGED IN: Lock screen display -->
+    <div id="webcam-locked" class="locked-view">
+      <div class="locked-icon">🔒</div>
+      <h2>Acceso Seguro para Padres</h2>
+      <p>Por seguridad de nuestros pequeños alumnos, el acceso a las cámaras de las aulas es exclusivo para padres de familia registrados.</p>
+      <button class="btn btn-primary" onclick="app.navigateTo('auth')">Iniciar Sesión / Registrarse 🔑</button>
+    </div>
+
+    <!-- IF LOGGED IN: Camera dashboard display -->
+    <div id="webcam-dashboard" style="display: none;">
+      <div class="webcam-header-section">
+        <h2>Webcams en Vivo de las Aulas</h2>
+        <p>Acompaña a tus hijos en su viaje educativo desde cualquier lugar del mundo de manera 100% segura.</p>
+      </div>
+
+      <div class="webcam-grid">
+        <!-- Main video feed simulator -->
+        <div class="webcam-main-feed" id="webcam-feed-player">
+          <div class="feed-screen-container">
+            <!-- Overlay Info -->
+            <div class="class-overlay-rec">
+              <span class="rec-dot"></span>
+              <span>LIVE FEED</span>
+            </div>
+            <div class="class-overlay-info" id="feed-room-indicator">Clase 1: Toddlers (Phonics)</div>
+
+            <!-- Real webcam video element (hidden by default) -->
+            <video id="real-webcam-video" autoplay playsinline muted
+              style="display:none; width:100%; height:100%; object-fit:cover; position:absolute; top:0; left:0; border-radius: inherit; z-index:2;"></video>
+            
+            <!-- Dynamic Classroom Scenes -->
+            <div class="feed-canvas-simulation" id="feed-canvas-viewport">
+              <!-- Animated Classroom 1 (Toddlers) -->
+              <div class="class-canvas" id="canvas-room-1">
+                <div class="kids-cartoon-scene">
+                  <div class="blackboard">
+                    <h5>ABC PHONICS 🍎</h5>
+                    <p id="room1-board-text">A is for Apple!</p>
+                  </div>
+                  <div class="webcam-avatar avatar-1" data-label="Liam">👦</div>
+                  <div class="webcam-avatar avatar-2" data-label="Emma">👧</div>
+                  <div class="webcam-avatar avatar-3" data-label="Teacher Liz">👩‍🏫</div>
+                </div>
+              </div>
+              
+              <!-- Animated Classroom 2 (Storytelling) -->
+              <div class="class-canvas" id="canvas-room-2" style="display:none;">
+                <div class="kids-cartoon-scene room-2">
+                  <div class="blackboard" style="background:#5c3a21; border-color:#d2a679;">
+                    <h5>STORY TIME 📚</h5>
+                    <p id="room2-board-text">The Magic Forest</p>
+                  </div>
+                  <div class="webcam-avatar avatar-1" data-label="Mateo">🧒</div>
+                  <div class="webcam-avatar avatar-2" data-label="Sofia">👧</div>
+                  <div class="webcam-avatar avatar-3" data-label="Teacher Ken">👨‍🏫</div>
+                </div>
+              </div>
+              
+              <!-- Animated Classroom 3 (Arts & Crafts) -->
+              <div class="class-canvas" id="canvas-room-3" style="display:none;">
+                <div class="kids-cartoon-scene room-3">
+                  <div class="blackboard" style="background:#204060; border-color:#85c1e9;">
+                    <h5>CRAFTS & ART 🎨</h5>
+                    <p id="room3-board-text">Paper Origami</p>
+                  </div>
+                  <div class="webcam-avatar avatar-1" data-label="Lucas">👦</div>
+                  <div class="webcam-avatar avatar-2" data-label="Valentina">👧</div>
+                  <div class="webcam-avatar avatar-3" data-label="Teacher Pam">👩‍🏫</div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Snapshot / Screenshot control panel -->
+            <div class="camera-controls-overlay">
+              <button class="cam-btn" onclick="app.webcam.capture()" title="Tomar Foto de Recuerdo">📸</button>
+              <button class="cam-btn" onclick="app.webcam.toggleAudio()" id="webcam-audio-toggle" title="Escuchar Aula">🔇</button>
+              <button class="cam-btn" onclick="app.webcam.toggleRealCam()" id="webcam-realcam-toggle" title="Activar Mi Cámara">📷</button>
+              <button class="cam-btn" onclick="app.webcam.fullscreen()" title="Pantalla Completa">📺</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sidebar Camera selector -->
+        <div class="webcam-sidebar">
+          <h3 class="sidebar-title">Seleccionar Aula</h3>
+          <div class="camera-list" id="camera-selector-list">
+            <div class="camera-card active-card" onclick="app.webcam.switchRoom('room-1')" id="cam-card-room-1">
+              <div class="cam-thumbnail">🎒</div>
+              <div class="cam-meta">
+                <h4>Room 1: Toddlers (3-5)</h4>
+                <p>Clase activa: Phonics & Canciones</p>
+              </div>
+            </div>
+            
+            <div class="camera-card" onclick="app.webcam.switchRoom('room-2')" id="cam-card-room-2">
+              <div class="cam-thumbnail">🌳</div>
+              <div class="cam-meta">
+                <h4>Room 2: Storytellers (6-8)</h4>
+                <p>Clase activa: Cuentacuentos</p>
+              </div>
+            </div>
+            
+            <div class="camera-card" onclick="app.webcam.switchRoom('room-3')" id="cam-card-room-3">
+              <div class="cam-thumbnail">🎨</div>
+              <div class="cam-meta">
+                <h4>Room 3: Artists (9-12)</h4>
+                <p>Clase activa: Manualidades e Inglés</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Helpful Instructions -->
+          <div class="parent-notes">
+            <h4>💡 Monitoreo Seguro</h4>
+            <p>Nuestras cámaras utilizan encriptación segura SSL. Si experimenta problemas de retraso en la señal simulada, recargue el feed con el botón de control.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================
+       PAGE VIEW: REGISTER / LOGIN PORTAL
+       ======================================= -->
+  <section class="page-view" id="view-auth">
+    <div class="auth-container">
+      
+      <!-- Interactive Mascot Info Side -->
+      <div class="auth-info-side">
+        <div class="auth-mascot" id="auth-mascot-element">🦉</div>
+        <h2>¡Aventura Familiar!</h2>
+        <p>Inicia sesión o regístrate para acceder de forma segura a las cámaras del colegio de tu hijo y revisar sus reportes semanales.</p>
+      </div>
+
+      <!-- Interactive Tab Forms -->
+      <div class="auth-form-side">
+        <div class="auth-tabs">
+          <button class="auth-tab active" id="tab-login" onclick="app.auth.switchTab('login')">Iniciar Sesión</button>
+          <button class="auth-tab" id="tab-register" onclick="app.auth.switchTab('register')">Registrarse</button>
+        </div>
+
+        <!-- Login Form -->
+        <form id="form-login" onsubmit="app.auth.handleLogin(event)" class="auth-form">
+          <div class="form-group">
+            <label for="login-email">Correo Electrónico</label>
+            <input type="email" id="login-email" class="form-control" placeholder="ejemplo@padre.com" required autocomplete="email">
+            <div class="form-error" id="login-email-error"></div>
+          </div>
+          <div class="form-group">
+            <label for="login-password">Contraseña</label>
+            <input type="password" id="login-password" class="form-control" placeholder="••••••••" required autocomplete="current-password">
+            <div class="form-error" id="login-password-error"></div>
+          </div>
+          <button type="submit" class="btn btn-primary auth-btn">Ingresar al Portal 🔑</button>
+        </form>
+
+        <!-- Register Form (hidden initially) -->
+        <form id="form-register" onsubmit="app.auth.handleRegister(event)" class="auth-form" style="display: none;">
+          <div class="form-group">
+            <label for="register-name">Nombre Completo del Padre</label>
+            <input type="text" id="register-name" class="form-control" placeholder="Juan Pérez" required autocomplete="name">
+          </div>
+          <div class="form-group">
+            <label for="register-child">Nombre del Alumno(a)</label>
+            <input type="text" id="register-child" class="form-control" placeholder="Pepito Pérez" required>
+          </div>
+          <div class="form-group">
+            <label for="register-email">Correo Electrónico</label>
+            <input type="email" id="register-email" class="form-control" placeholder="ejemplo@padre.com" required autocomplete="email">
+            <div class="form-error" id="register-email-error"></div>
+          </div>
+          <div class="form-group">
+            <label for="register-password">Contraseña</label>
+            <input type="password" id="register-password" class="form-control" placeholder="Mínimo 6 caracteres" required autocomplete="new-password">
+            <div class="form-error" id="register-password-error"></div>
+          </div>
+          <button type="submit" class="btn btn-secondary auth-btn">Crear Cuenta Familiar 🚀</button>
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =======================================
+       PAGE VIEW: APP CONFIGURATOR / ADMIN PANEL
+       ======================================= -->
+  <!-- =======================================
+       PAGE VIEW: APP CONFIGURATOR / ADMIN PANEL
+       ======================================= -->
+  <section class="page-view" id="view-admin">
+    
+    <!-- ADMIN ACCESS GATE (LOCKED SCREEN) -->
+    <div id="admin-gate-locked" class="locked-view" style="max-width: 500px; margin: 4rem auto; border-color: var(--primary-magic);">
+      <div class="locked-icon" style="background: var(--primary-magic-light); color: var(--primary-magic);">🔑</div>
+      <h2>Acceso Administrador</h2>
+      <p>El área de edición es privada. Ingresa la contraseña de administrador para configurar la academia.</p>
+      
+      <form onsubmit="app.admin.handlePasscode(event)" style="width: 100%; display: flex; flex-direction: column; gap: 15px;">
+        <div class="form-group" style="text-align: left;">
+          <label for="admin-passcode" style="font-family: var(--font-heading); color: var(--text-dark);">Contraseña de Administrador</label>
+          <input type="password" id="admin-passcode" class="form-control" placeholder="Mínimo 4 caracteres (Ej: admin123)" required>
+        </div>
+        <button type="submit" class="btn btn-primary" style="justify-content: center; width: 100%; margin-top: 10px;">Desbloquear Panel 🚀</button>
+      </form>
+    </div>
+
+    <!-- ADMIN PANEL DASHBOARD (HIDDEN BY DEFAULT) -->
+    <div id="admin-panel-dashboard" style="display: none;">
+      <div class="admin-container">
+        <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 3px dashed var(--primary-magic-light); padding-bottom: 15px; margin-bottom: 2rem;">
+          <h2 style="margin-bottom: 0;">Área de Edición de la App</h2>
+          <button class="btn btn-secondary" style="padding: 10px 20px; font-size: 1rem; box-shadow: var(--shadow-teal);" onclick="app.admin.lockPanel()">Cerrar Admin 🔒</button>
+        </div>
+
+        <div class="admin-grid">
+          <!-- Sidebar Navigation for Admin -->
+          <aside class="admin-menu">
+            <ul class="admin-menu-list">
+              <li class="admin-menu-item active-menu" id="admin-menu-general" onclick="app.admin.switchTab('general')">⚙️ General</li>
+              <li class="admin-menu-item" id="admin-menu-carousel" onclick="app.admin.switchTab('carousel')">🖼️ Carrusel</li>
+              <li class="admin-menu-item" id="admin-menu-schedule" onclick="app.admin.switchTab('schedule')">📅 Horarios</li>
+              <li class="admin-menu-item" id="admin-menu-location" onclick="app.admin.switchTab('location')">📍 Ubicación</li>
+              <li class="admin-menu-item" id="admin-menu-users" onclick="app.admin.switchTab('users')">👥 Padres Registrados</li>
+            </ul>
+          </aside>
+
+          <!-- Admin Dynamic Card Area -->
+          <div class="admin-content-card" id="admin-dynamic-content">
+            
+            <!-- ADMIN SUBSECTION: GENERAL SETTINGS -->
+            <div class="admin-subview" id="admin-subview-general">
+              <div class="admin-section-title">
+                <h3>Configuración General</h3>
+                <button class="btn btn-primary" style="padding: 8px 15px; font-size: 1rem;" onclick="app.admin.saveGeneralSettings()">Guardar 💾</button>
+              </div>
+              <form class="admin-form" onsubmit="event.preventDefault()">
+                <div class="admin-row">
+                  <div class="form-group">
+                    <label for="admin-academy-name">Nombre de la Academia</label>
+                    <input type="text" id="admin-academy-name" class="form-control" value="Magic English">
+                  </div>
+                  <div class="form-group">
+                    <label for="admin-welcome-emoji">Emoji del Logotipo</label>
+                    <input type="text" id="admin-welcome-emoji" class="form-control" value="🎈">
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="admin-welcome-title">Título de Bienvenida</label>
+                  <input type="text" id="admin-welcome-title" class="form-control" value="¡Aprender Inglés es una Gran Aventura!">
+                </div>
+
+                <div class="form-group">
+                  <label for="admin-welcome-desc">Descripción de la Academia</label>
+                  <textarea id="admin-welcome-desc" class="form-control" rows="3" style="resize: vertical; font-family: var(--font-body);">En Magic English Academy transformamos el aprendizaje en juegos interactivos, canciones pegadizas e historias mágicas. ¡Diseñado especialmente para niños de 3 a 12 años!</textarea>
+                </div>
+
+                <div class="toggle-group">
+                  <div>
+                    <h4 style="font-size: 1.1rem; color: var(--text-dark);">Banner de Anuncio Destacado</h4>
+                    <p style="font-size: 0.85rem; color: var(--text-light);">Muestra un banner promocional en la parte superior de la página.</p>
+                  </div>
+                  <label class="switch">
+                    <input type="checkbox" id="admin-toggle-banner" checked>
+                    <span class="slider"></span>
+                  </label>
+                </div>
+
+                <div class="form-group" id="admin-banner-text-group">
+                  <label for="admin-banner-text">Texto del Anuncio</label>
+                  <input type="text" id="admin-banner-text" class="form-control" value="¡Inscripciones abiertas para el ciclo escolar de verano! 🍉">
+                </div>
+
+                <!-- Big Save button at the bottom of the form for high visibility -->
+                <div style="margin-top: 1.5rem; text-align: center;">
+                  <button type="button" class="btn btn-primary" style="width: 100%; justify-content: center; padding: 15px;" onclick="app.admin.saveGeneralSettings()">💾 Guardar Todos los Cambios</button>
+                </div>
+              </form>
+            </div>
+
+            <!-- ADMIN SUBSECTION: CAROUSEL SLIDES MANAGER -->
+            <div class="admin-subview" id="admin-subview-carousel" style="display: none;">
+              <div class="admin-section-title">
+                <h3>Administrar Carrusel</h3>
+                <button class="btn btn-secondary" style="padding: 8px 15px; font-size: 1rem;" onclick="app.admin.openAddSlideModal()">+ Añadir Diapositiva</button>
+              </div>
+              
+              <div id="admin-carousel-list">
+                <!-- Slides will be rendered dynamically -->
+              </div>
+            </div>
+
+            <!-- ADMIN SUBSECTION: SCHEDULE SETTINGS -->
+            <div class="admin-subview" id="admin-subview-schedule" style="display: none;">
+              <div class="admin-section-title">
+                <h3>Horarios de Clases</h3>
+                <button class="btn btn-primary" style="padding: 8px 15px; font-size: 1rem;" onclick="app.admin.saveSchedules()">Guardar Cambios 💾</button>
+              </div>
+              <div class="schedule-grid" id="admin-schedule-rows-wrapper">
+                <!-- Schedule items rendered dynamically -->
+              </div>
+            </div>
+
+            <!-- ADMIN SUBSECTION: LOCATION SETTINGS -->
+            <div class="admin-subview" id="admin-subview-location" style="display: none;">
+              <div class="admin-section-title">
+                <h3>Configuración de Ubicación y Mapa</h3>
+                <button class="btn btn-primary" style="padding: 8px 15px; font-size: 1rem;" onclick="app.admin.saveLocationSettings()">Guardar 💾</button>
+              </div>
+              <form class="admin-form" onsubmit="event.preventDefault()">
+                <div class="form-group">
+                  <label for="admin-location-address">Dirección de la Academia</label>
+                  <input type="text" id="admin-location-address" class="form-control" value="Calle de la Diversión 123, Colonia Fantasía, Ciudad del Aprendizaje">
+                </div>
+                
+                <div class="admin-row">
+                  <div class="form-group">
+                    <label for="admin-location-contact">Teléfono y Correo</label>
+                    <textarea id="admin-location-contact" class="form-control" rows="2" style="font-family: var(--font-body); resize: vertical;">+52 55 1234 5678&#10;hola@magicenglishacademy.com</textarea>
+                  </div>
+                  <div class="form-group">
+                    <label for="admin-location-hours">Horarios de Atención</label>
+                    <textarea id="admin-location-hours" class="form-control" rows="2" style="font-family: var(--font-body); resize: vertical;">Lunes a Viernes: 9:00 AM - 7:00 PM&#10;Sábados: 10:00 AM - 2:00 PM</textarea>
+                  </div>
+                </div>
+
+                <div class="admin-row" style="background: var(--bg-primary); padding: 15px; border-radius: var(--radius-sm); border: 2px dashed var(--primary-magic-light); margin-top: 10px;">
+                  <div class="form-group">
+                    <label for="admin-location-lat">Latitud del Mapa</label>
+                    <input type="number" step="any" id="admin-location-lat" class="form-control" value="19.432608">
+                  </div>
+                  <div class="form-group">
+                    <label for="admin-location-lng">Longitud del Mapa</label>
+                    <input type="number" step="any" id="admin-location-lng" class="form-control" value="-99.133209">
+                  </div>
+                </div>
+                <p style="font-size: 0.85rem; color: var(--text-light); margin-top: -5px;">
+                  💡 Puedes cambiar las coordenadas (Latitud/Longitud) para mover automáticamente el pin del mapa escolar.
+                </p>
+
+                <div style="margin-top: 1.5rem; text-align: center;">
+                  <button type="button" class="btn btn-primary" style="width: 100%; justify-content: center; padding: 15px;" onclick="app.admin.saveLocationSettings()">💾 Guardar Nueva Ubicación y Mapa</button>
+                </div>
+              </form>
+            </div>
+
+            <!-- ADMIN SUBSECTION: USERS VIEW -->
+            <div class="admin-subview" id="admin-subview-users" style="display: none;">
+              <div class="admin-section-title">
+                <h3>Padres de Familia Registrados</h3>
+                <button class="btn btn-secondary" style="padding: 8px 15px; font-size: 1rem;" onclick="app.admin.clearMockUsers()">Limpiar Registros 🗑️</button>
+              </div>
+              <div style="overflow-x: auto;">
+                <table class="admin-table">
+                  <thead>
+                    <tr>
+                      <th>Padre/Madre</th>
+                      <th>Alumno(a)</th>
+                      <th>Correo</th>
+                      <th>Acción</th>
+                    </tr>
+                  </thead>
+                  <tbody id="admin-users-table-body">
+                    <!-- Users list rendered dynamically -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================
+       FOOTER
+       ======================================= -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-col">
+        <h3>📍 Magic English</h3>
+        <p>Una escuela de inglés interactiva donde la felicidad de los niños es nuestra mayor prioridad.</p>
+        <p style="margin-top: 15px; font-size: 0.85rem;">© 2026 Magic English Academy. Todos los derechos reservados.</p>
+      </div>
+      <div class="footer-col">
+        <h3>Menu</h3>
+        <ul>
+          <li><a onclick="app.navigateTo('home')">Inicio</a></li>
+          <li><a onclick="app.navigateTo('map')">Ubicación</a></li>
+          <li><a onclick="app.navigateTo('webcam')">Webcam en Vivo</a></li>
+          <li><a onclick="app.navigateTo('admin')">Edición App</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Seguridad</h3>
+        <p>Nuestra plataforma cumple con estándares de encriptación HTTPS para asegurar que solo los padres validados puedan acceder a las webcams del aula.</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      Diseñado con ❤️ para la felicidad de tus pequeños alumnos.
+    </div>
+  </footer>
+
+  <!-- =======================================
+       REPRODUCTOR DE MÚSICA INFANTIL FRANCESA (flotante)
+       ======================================= -->
+  <div id="music-player" class="music-player-widget">
+    <div class="music-player-header" onclick="app.music.toggleExpand()">
+      <span class="music-note-icon">🎵</span>
+      <span class="music-player-title">Chansons Françaises</span>
+      <button class="music-toggle-btn" id="music-expand-btn" title="Expandir/Colapsar">▲</button>
+    </div>
+    <div class="music-player-body" id="music-player-body">
+      <!-- YouTube IFrame (carga la playlist al dar play) -->
+      <div id="music-youtube-container" style="display:none;">
+        <iframe
+          id="music-youtube-iframe"
+          width="100%"
+          height="80"
+          style="border:0; border-radius: 10px;"
+          allow="autoplay; encrypted-media"
+          allowfullscreen>
+        </iframe>
+      </div>
+      <!-- Lista de canciones -->
+      <div class="music-song-list" id="music-song-list">
+        <!-- Renderizado por JS -->
+      </div>
+      <!-- Controles -->
+      <div class="music-controls">
+        <button class="music-btn" onclick="app.music.prev()" title="Anterior">⏮</button>
+        <button class="music-btn music-btn-play" onclick="app.music.togglePlay()" id="music-play-btn" title="Play/Pause">▶</button>
+        <button class="music-btn" onclick="app.music.next()" title="Siguiente">⏭</button>
+        <button class="music-btn music-btn-vol" onclick="app.music.toggleMute()" id="music-mute-btn" title="Silenciar">🔊</button>
+      </div>
+      <div class="music-now-playing" id="music-now-playing">
+        <span class="music-note-anim">♪</span>
+        <span id="music-current-title">Frère Jacques</span>
+        <span class="music-note-anim" style="animation-delay:0.5s">♪</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Wrapper -->
+  <div id="toast-wrapper"></div>
+
+  <!-- App JavaScript logic -->
+  <script src="app.js"></script>
+</body>
+</html>
